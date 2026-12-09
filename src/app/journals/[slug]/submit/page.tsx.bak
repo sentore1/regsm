@@ -1,0 +1,11 @@
+import SubmitClient from './SubmitClient'
+import { JOURNALS } from '@/lib/data'
+
+export async function generateStaticParams() {
+  return JOURNALS.map(j => ({ slug: j.slug }))
+}
+
+export default async function SubmitPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  return <SubmitClient slug={slug} />
+}
