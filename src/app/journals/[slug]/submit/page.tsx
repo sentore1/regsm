@@ -2,10 +2,12 @@ import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import SubmitClient from './SubmitClient'
 
+import { createStaticClient } from '@/lib/supabase/static'
+
 export const instant = false
 
 export async function generateStaticParams() {
-  const sb = await createClient()
+  const sb = createStaticClient()
   const { data } = await sb.from('journals').select('slug').eq('active', true)
   return (data ?? []).map(j => ({ slug: j.slug }))
 }

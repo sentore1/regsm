@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import JournalNav from './JournalNav'
 import ArticleCard from './ArticleCard'
-import { BookOpen, FileText, ExternalLink } from 'lucide-react'
+import { FileText, ExternalLink, BookMarked } from 'lucide-react'
+
+import { createStaticClient } from '@/lib/supabase/static'
 
 export const instant = false
 
 export async function generateStaticParams() {
-  const sb = await createClient()
+  const sb = createStaticClient()
   const { data } = await sb.from('journals').select('slug').eq('active', true)
   return (data ?? []).map(j => ({ slug: j.slug }))
 }
@@ -69,28 +71,27 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center shrink-0 shadow-lg"
               style={{ backgroundColor: journal.accent_color }}>
-              <BookOpen className="w-10 h-10 text-white" />
+              <BookMarked className="w-10 h-10 text-white" />
             </div>
             <div className="flex-1">
               <div className="flex flex-wrap gap-2 mb-3">
                 {journal.issn && (
-                  <span className="text-[11px] font-medium bg-white/15 border border-white/20 px-2.5 py-1 rounded-full">
+                  <span className="text-[11px] font-medium bg-white/10 px-2.5 py-1 rounded-full text-white/80">
                     ISSN: {journal.issn}
                   </span>
                 )}
                 {journal.eissn && (
-                  <span className="text-[11px] font-medium bg-white/15 border border-white/20 px-2.5 py-1 rounded-full">
+                  <span className="text-[11px] font-medium bg-white/10 px-2.5 py-1 rounded-full text-white/80">
                     E-ISSN: {journal.eissn}
                   </span>
                 )}
                 {journal.frequency && (
-                  <span className="text-[11px] font-medium bg-white/15 border border-white/20 px-2.5 py-1 rounded-full">
+                  <span className="text-[11px] font-medium bg-white/10 px-2.5 py-1 rounded-full text-white/80">
                     {journal.frequency}
                   </span>
                 )}
                 {journal.impact_factor && (
-                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-full border border-white/20"
-                    style={{ backgroundColor: journal.accent_color + '33' }}>
+                  <span className="text-[11px] font-medium bg-white/10 px-2.5 py-1 rounded-full text-white/80">
                     IF: {journal.impact_factor}
                   </span>
                 )}
@@ -102,7 +103,7 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
               {publicationTypes.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {publicationTypes.map((pt: string) => (
-                    <span key={pt} className="text-[10px] font-medium bg-white/10 border border-white/15 px-2 py-0.5 rounded-full text-white/80">
+                    <span key={pt} className="text-[10px] font-medium bg-white/10 px-2 py-0.5 rounded-full text-white/80">
                       {pt}
                     </span>
                   ))}
@@ -137,7 +138,7 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
                 </h2>
               </div>
               {currentArticles.length === 0 ? (
-                <div className="bg-gray-50 rounded-xl border border-gray-200 p-10 text-center">
+                <div className="bg-gray-50 rounded-xl shadow-sm p-10 text-center">
                   <FileText className="w-8 h-8 text-gray-300 mx-auto mb-2" />
                   <p className="text-sm text-gray-400">No articles published in this issue yet.</p>
                 </div>
@@ -163,7 +164,7 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
             )}
 
             {/* Author Guidelines */}
-            <section id="author-guidelines" className="bg-gray-50 rounded-2xl border border-gray-200 p-6">
+            <section id="author-guidelines" className="bg-gray-50 rounded-2xl shadow-sm p-6">
               <h2 className="text-xl font-bold text-[#0f2744] mb-4">Author Guidelines</h2>
               <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
                 <p><strong className="text-gray-900">Manuscript Preparation:</strong> Submit in PDF or DOCX format, double-spaced, 12pt Times New Roman, with numbered lines. Maximum 10,000 words excluding references.</p>
@@ -188,14 +189,14 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
           {/* Sidebar */}
           <aside className="space-y-6">
             {/* About */}
-            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-5">
+            <div className="bg-gray-50 rounded-2xl shadow-sm p-5">
               <h3 className="font-bold text-[#0f2744] mb-3 text-sm uppercase tracking-wider">About</h3>
               <p className="text-xs text-gray-600 leading-relaxed">{journal.scope}</p>
             </div>
 
             {/* Editor */}
             {journal.editor && (
-              <div className="bg-gray-50 rounded-2xl border border-gray-200 p-5">
+              <div className="bg-gray-50 rounded-2xl shadow-sm p-5">
                 <h3 className="font-bold text-[#0f2744] mb-3 text-sm uppercase tracking-wider">Editor-in-Chief</h3>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
