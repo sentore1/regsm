@@ -1,7 +1,8 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Search } from 'lucide-react'
+import { Search, FileText } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
 
 type Journal = {
   id: string
@@ -14,6 +15,7 @@ type Journal = {
   description: string | null
   impact_factor: string | null
   frequency: string | null
+  cover_image_url: string | null
 }
 
 type Article = {
@@ -25,17 +27,34 @@ type Article = {
   volume: number | null
   issue: number | null
   year: number | null
+  cover_image_url: string | null
   journal: Journal
 }
 
 export default function HomeClient({
   journals,
-  articles,
 }: {
   journals: Journal[]
-  articles: Article[]
 }) {
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  const [articles, setArticles] = useState<Article[]>([])
+
+  useEffect(() => {
+    const sb = createClient()
+    sb.from('articles')
+      .select('id, title, authors, abstract, keywords, volume, issue, year, journal_id, cover_image_url, journals(id, slug, name, short_name, cover_color, accent_color)')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false })
+      .limit(50)
+      .then(({ data }) => {
+        setArticles((data ?? []).map((a: any) => ({ ...a, journal: a.journals })).filter((a: any) => a.journal != null))
+      })
+  }, [])
+  const PER_PAGE = 6
+  const validArticles = articles
+  const totalPages = Math.ceil(validArticles.length / PER_PAGE)
+  const pagedArticles = validArticles.slice((page - 1) * PER_PAGE, page * PER_PAGE)
 
   const results = query.trim().length > 1
     ? articles.filter(a =>
@@ -151,13 +170,22 @@ export default function HomeClient({
                 className="group bg-white rounded-xl border border-gray-200/75 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
                 <div className="aspect-[16/10] overflow-hidden relative flex items-center justify-center"
                   style={{ backgroundColor: journal.cover_color }}>
-                  <div className="absolute inset-0 opacity-10"
-                    style={{
-                      backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
-                      backgroundSize: '32px 32px',
-                    }}
-                  />
-                  <div className="relative px-6 py-5 w-full flex flex-col justify-between h-full">
+                  {journal.cover_image_url ? (
+                    <img
+                      src={journal.cover_image_url}
+                      alt={journal.name}
+                      className="w-full h-full object-cover object-center absolute inset-0"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 opacity-10"
+                      style={{
+                        backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+                        backgroundSize: '32px 32px',
+                      }}
+                    />
+                  )}
+                  <div className="relative px-6 py-5 w-full flex flex-col justify-between h-full"
+                    style={journal.cover_image_url ? { background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%)' } : {}}>
                     <div className="self-start text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded mb-auto"
                       style={{ backgroundColor: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.85)' }}>
                       {journal.short_name}
@@ -183,55 +211,97 @@ export default function HomeClient({
       </section>
 
       {/* Latest Articles */}
-      <section className="bg-[#f7f8fa] py-16 sm:py-20 border-t border-gray-200/60">
+      <section className="bg-white py-16 sm:py-20 border-t border-gray-200/60">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-9">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#025134] mb-1.5">Recently Published</span>
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-black mb-1.5">Recently Published</span>
             <h2 className="text-2xl sm:text-[28px] font-bold text-[#111827] tracking-tight">Latest Articles</h2>
             <p className="text-xs sm:text-sm text-[#6b7280] mt-1">Explore the most recently published research across all REGSM journals.</p>
           </div>
 
-          {articles.length === 0 ? (
+          {validArticles.length === 0 ? (
             <div className="bg-white rounded-xl border border-gray-200 p-10 text-center">
               <FileText className="w-8 h-8 text-gray-300 mx-auto mb-2" />
               <p className="text-sm text-gray-400">No articles published yet.</p>
             </div>
           ) : (
-            <div className="space-y-4">
-              {articles.slice(0, 6).map(article => (
-                <Link key={article.id} href={`/journals/${article.journal.slug}`}
-                  className="group bg-white rounded-xl border border-gray-200/75 p-5 flex items-start gap-5 hover:shadow-md transition-all">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white shrink-0"
-                        style={{ backgroundColor: article.journal.cover_color }}>
-                        {article.journal.short_name}
-                      </span>
-                      {article.volume && (
-                        <span className="text-[10px] text-[#9ca3af]">
-                          Vol. {article.volume}, No. {article.issue} · {article.year}
+            <>
+              <div className="space-y-4">
+                {pagedArticles.map(article => (
+                  <Link key={article.id} href={`/journals/${article.journal.slug}`}
+                    className="group bg-white rounded-xl shadow-sm p-5 flex items-start gap-5 hover:shadow-md transition-all">
+                    {/* Thumbnail — only shown when image exists */}
+                    {article.cover_image_url && (
+                      <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-gray-100">
+                        <img
+                          src={article.cover_image_url}
+                          alt={article.title}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white shrink-0"
+                          style={{ backgroundColor: article.journal.cover_color }}>
+                          {article.journal.short_name}
                         </span>
+                        {article.volume && (
+                          <span className="text-[10px] text-[#9ca3af]">
+                            Vol. {article.volume}, No. {article.issue} · {article.year}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="font-semibold text-[#111827] text-sm leading-snug mb-1 group-hover:text-[#025134] transition-colors line-clamp-2">
+                        {article.title}
+                      </h3>
+                      {article.authors && (
+                        <p className="text-xs text-[#6b7280] mb-1.5">{article.authors.join(', ')}</p>
+                      )}
+                      {article.abstract && (
+                        <p className="text-xs text-[#9ca3af] leading-relaxed line-clamp-2">{article.abstract}</p>
                       )}
                     </div>
-                    <h3 className="font-semibold text-[#111827] text-sm leading-snug mb-1 group-hover:text-[#025134] transition-colors line-clamp-2">
-                      {article.title}
-                    </h3>
-                    {article.authors && (
-                      <p className="text-xs text-[#6b7280] mb-1.5">{article.authors.join(', ')}</p>
-                    )}
-                    {article.abstract && (
-                      <p className="text-xs text-[#9ca3af] leading-relaxed line-clamp-2">{article.abstract}</p>
-                    )}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between pt-6 mt-2">
+                  <button
+                    onClick={() => setPage(p => Math.max(1, p - 1))}
+                    disabled={page === 1}
+                    className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-[#025134] disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-2 rounded-lg hover:bg-gray-100">
+                    ← Previous
+                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
+                      <button key={p} onClick={() => setPage(p)}
+                        className={`w-8 h-8 rounded-lg text-xs font-semibold transition-colors
+                          ${p === page
+                            ? 'bg-[#025134] text-white'
+                            : 'text-gray-500 hover:bg-gray-100 hover:text-gray-900'
+                          }`}>
+                        {p}
+                      </button>
+                    ))}
                   </div>
-                </Link>
-              ))}
-            </div>
+                  <button
+                    onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                    disabled={page === totalPages}
+                    className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-[#025134] disabled:opacity-30 disabled:cursor-not-allowed transition-colors px-3 py-2 rounded-lg hover:bg-gray-100">
+                    Next →
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>
 
       {/* CTA section */}
-      <section className="bg-gradient-to-b from-white via-[#f8fafc] to-[#f3f5f7] pt-16 sm:pt-20 pb-12 overflow-hidden">
+      <section className="bg-white pt-16 sm:pt-20 pb-12 overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mx-auto text-center mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight mb-3">
@@ -251,31 +321,31 @@ export default function HomeClient({
               </Link>
             </div>
           </div>
-          <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-gray-200/80 shadow-xl">
+          <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden" style={{ boxShadow: '0 -8px 24px -6px rgba(0,0,0,0.10), 0 8px 24px -6px rgba(0,0,0,0.10)' }}>
             <img src="/best-books-on-evolution-192256ad7c.png" alt="Best books on evolution" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#f7f8fa] border-t border-gray-200/80 pt-14 pb-0">
+      <section className="border-t border-green-800/20 pt-14 pb-0" style={{ backgroundColor: '#0ea563' }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-gray-200/80">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-white/20">
             <div className="max-w-md">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-snug tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug tracking-tight">
                 Publish your research<br />with REGSM
               </h2>
-              <p className="text-xs sm:text-[13px] text-[#6b7280] mt-2 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-white/80 mt-2 leading-relaxed">
                 Fast peer review, open access publishing, and a global readership across three high-impact journals.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Link href="/#journals"
-                className="px-4 py-2 text-xs sm:text-[13px] font-medium text-[#374151] bg-white hover:bg-gray-50 border border-gray-200 rounded-md shadow-sm transition-colors">
+                className="px-4 py-2 text-xs sm:text-[13px] font-medium text-white bg-white/15 hover:bg-white/25 border border-white/30 rounded-md shadow-sm transition-colors">
                 Browse journals
               </Link>
               <Link href="/auth/register"
-                className="px-4 py-2 text-xs sm:text-[13px] font-semibold text-white bg-[#0ea563] hover:bg-[#0b8e54] rounded-md shadow-sm transition-colors">
+                className="px-4 py-2 text-xs sm:text-[13px] font-semibold text-[#0ea563] bg-white hover:bg-green-50 rounded-md shadow-sm transition-colors">
                 Get started
               </Link>
             </div>

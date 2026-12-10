@@ -2,8 +2,6 @@ import Link from 'next/link'
 import { FileText, CheckSquare, AlertCircle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 
-export const instant = false
-
 export const metadata = {
   title: 'Author Guidelines — REGSM Publishing',
   description: 'Complete author guidelines for submitting to REGSM journals — manuscript preparation, formatting, referencing, and submission checklist.',

@@ -24,6 +24,9 @@ export default function AdminSubmissionsPage() {
   const [expanded, setExpanded]       = useState<string | null>(null)
   const [loading,  setLoading]        = useState(true)
   const [notes,    setNotes]          = useState<Record<string, string>>({})
+  const [comments, setComments]       = useState<Record<string, string>>({})
+  const [savingNote,    setSavingNote]    = useState<string | null>(null)
+  const [savingComment, setSavingComment] = useState<string | null>(null)
   const [promoting, setPromoting]     = useState<string | null>(null)
 
   async function load() {
@@ -36,10 +39,15 @@ export default function AdminSubmissionsPage() {
     ])
     setSubmissions(subs ?? [])
     setJournals(jrnls ?? [])
-    // seed notes state
+    // seed notes + comments state
     const n: Record<string, string> = {}
-    ;(subs ?? []).forEach((s: any) => { n[s.id] = s.editor_notes ?? '' })
+    const c: Record<string, string> = {}
+    ;(subs ?? []).forEach((s: any) => {
+      n[s.id] = s.editor_notes    ?? ''
+      c[s.id] = s.review_comment  ?? ''
+    })
     setNotes(n)
+    setComments(c)
     setLoading(false)
   }
 
@@ -52,18 +60,41 @@ export default function AdminSubmissionsPage() {
   }
 
   async function saveNotes(id: string) {
+    setSavingNote(id)
     const sb = createClient()
     await sb.from('submissions').update({ editor_notes: notes[id] }).eq('id', id)
+    setSavingNote(null)
+  }
+
+  async function saveComment(id: string) {
+    setSavingComment(id)
+    const sb = createClient()
+    await sb.from('submissions').update({ review_comment: comments[id] }).eq('id', id)
+    setSubmissions(prev => prev.map(s => s.id === id ? { ...s, review_comment: comments[id] } : s))
+    setSavingComment(null)
   }
 
   async function promoteToArticle(sub: any) {
     setPromoting(sub.id)
     try {
       const sb = createClient()
-      // find journal id from slug
-      const journal = journals.find(j => j.slug === sub.journal_slug)
-      const { data: art, error } = await sb.from('articles').insert({
-        journal_id:    journal?.id ?? null,
+
+      // Check if article already exists for this submission
+      const { data: existing } = await sb
+        .from('articles')
+        .select('id')
+        .eq('submission_id', sub.id)
+        .maybeSingle()
+      if (existing) {
+        alert('This submission is already published on the site.')
+        return
+      }
+
+      const { data: journal, error: je } = await sb.from('journals').select('id, current_volume, current_issue, current_year').eq('slug', sub.journal_slug).single()
+      if (je) throw new Error('Journal lookup failed: ' + je.message)
+      if (!journal) throw new Error('Journal not found for slug: ' + sub.journal_slug)
+      const { error } = await sb.from('articles').insert({
+        journal_id:    journal.id,
         title:         sub.title,
         authors:       sub.authors_list
                          ? sub.authors_list.split(';').map((a: string) => a.split(',')[0].trim()).filter(Boolean)
@@ -72,16 +103,17 @@ export default function AdminSubmissionsPage() {
         keywords:      sub.keywords
                          ? sub.keywords.split(',').map((k: string) => k.trim()).filter(Boolean)
                          : [],
-        status:        'draft',
+        status:        'published',
         submission_id: sub.id,
-        volume:        journal?.current_volume ?? null,
-        issue:         journal?.current_issue  ?? null,
-        year:          journal?.current_year   ?? null,
-      }).select('id').single()
-      if (error) throw error
-      // mark submission as published
+        pdf_url:       sub.file_url ?? null,
+        volume:        journal.current_volume ?? null,
+        issue:         journal.current_issue  ?? null,
+        year:          journal.current_year   ?? null,
+      })
+      if (error) throw new Error(`Article insert failed: ${error.message} (code: ${error.code}, details: ${error.details})`)
       await updateStatus(sub.id, 'published')
-      window.location.href = `/admin/articles/${art.id}/edit`
+      alert('Article published successfully! It will now appear on the landing page.')
+      await load()
     } catch (e: any) {
       alert('Failed to promote: ' + e.message)
     } finally {
@@ -185,10 +217,40 @@ export default function AdminSubmissionsPage() {
                         </div>
                       )}
 
+                      {/* Review comment — visible to author */}
+                      <div>
+                        <label className="text-xs font-semibold text-orange-600 uppercase tracking-wider block mb-1.5">
+                          Review Comment <span className="normal-case font-normal text-gray-400">(visible to author — use for revision requests)</span>
+                        </label>
+                        <div className="flex gap-2">
+                          <textarea rows={3}
+                            value={comments[sub.id] ?? ''}
+                            onChange={e => setComments(prev => ({ ...prev, [sub.id]: e.target.value }))}
+                            placeholder="Explain what revisions are needed. The author will see this in their dashboard…"
+                            className="flex-1 border border-orange-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-200 resize-none bg-orange-50/30" />
+                          <button onClick={() => saveComment(sub.id)}
+                            disabled={savingComment === sub.id}
+                            className="shrink-0 text-xs font-semibold text-white bg-orange-500 hover:bg-orange-600 disabled:opacity-60 px-3 py-2 rounded-lg transition-colors self-start min-w-[56px]">
+                            {savingComment === sub.id ? (
+                              <span className="flex items-center gap-1 justify-center">
+                                <svg className="animate-spin w-3 h-3" fill="none" viewBox="0 0 24 24">
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                                </svg>
+                                Sending
+                              </span>
+                            ) : 'Send'}
+                          </button>
+                        </div>
+                        {sub.review_comment && (
+                          <p className="text-[11px] text-orange-600 mt-1">✓ Comment sent to author</p>
+                        )}
+                      </div>
+
                       {/* Editor notes */}
                       <div>
                         <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1.5">
-                          Editor Notes (internal)
+                          Editor Notes (internal — not visible to author)
                         </label>
                         <div className="flex gap-2">
                           <textarea rows={2}
@@ -197,32 +259,42 @@ export default function AdminSubmissionsPage() {
                             placeholder="Add notes visible only to editors…"
                             className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#0f2744] resize-none" />
                           <button onClick={() => saveNotes(sub.id)}
-                            className="shrink-0 text-xs font-semibold text-white bg-[#0f2744] hover:bg-[#1a3a5c] px-3 py-2 rounded-lg transition-colors self-start">
-                            Save
+                            disabled={savingNote === sub.id}
+                            className="shrink-0 text-xs font-semibold text-white bg-[#0f2744] hover:bg-[#1a3a5c] disabled:opacity-60 px-3 py-2 rounded-lg transition-colors self-start min-w-[56px]">
+                            {savingNote === sub.id ? (
+                              <span className="flex items-center gap-1 justify-center">
+                                <svg className="animate-spin w-3 h-3" fill="none" viewBox="0 0 24 24">
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                                </svg>
+                                Saving
+                              </span>
+                            ) : 'Save'}
                           </button>
                         </div>
                       </div>
 
                       {/* Actions */}
                       <div className="flex flex-wrap items-center gap-3 pt-1">
-                        {/* Status changer */}
+                        {/* Status changer — 'published' is set automatically via Promote to Article */}
                         <div className="flex items-center gap-2">
                           <label className="text-xs text-gray-500 font-medium shrink-0">Set status:</label>
                           <select value={sub.status}
                             onChange={e => updateStatus(sub.id, e.target.value)}
                             className="border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-[#0f2744] bg-white font-medium">
-                            {STATUSES.map(s => <option key={s} value={s}>{s.replace('_', ' ')}</option>)}
+                            {STATUSES.filter(s => s !== 'published').map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
+                            {sub.status === 'published' && <option value="published">published</option>}
                           </select>
                         </div>
 
-                        {/* Promote to article — only for accepted */}
-                        {sub.status === 'accepted' && (
+                        {/* Promote to article — for accepted, or published-but-no-article */}
+                        {(sub.status === 'accepted' || sub.status === 'published') && (
                           <button
                             onClick={() => promoteToArticle(sub)}
                             disabled={promoting === sub.id}
                             className="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg transition-colors">
                             <CheckCircle className="w-3.5 h-3.5" />
-                            {promoting === sub.id ? 'Creating…' : 'Promote to Article'}
+                            {promoting === sub.id ? 'Creating…' : 'Publish to Site'}
                           </button>
                         )}
                       </div>

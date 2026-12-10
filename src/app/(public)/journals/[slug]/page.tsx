@@ -4,10 +4,8 @@ import { createClient } from '@/lib/supabase/server'
 import JournalNav from './JournalNav'
 import ArticleCard from './ArticleCard'
 import { FileText, ExternalLink, BookMarked } from 'lucide-react'
-
 import { createStaticClient } from '@/lib/supabase/static'
-
-export const instant = false
+import { connection } from 'next/server'
 
 export async function generateStaticParams() {
   const sb = createStaticClient()
@@ -16,6 +14,7 @@ export async function generateStaticParams() {
 }
 
 export default async function JournalPage({ params }: { params: Promise<{ slug: string }> }) {
+  await connection()
   const { slug } = await params
   const sb = await createClient()
 
@@ -47,7 +46,7 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
   const articles = allArticles ?? []
 
   const currentArticles = articles.filter(
-    a => a.volume === journal.current_volume && a.issue === journal.current_issue
+    a => (a.volume === journal.current_volume && a.issue === journal.current_issue) || (a.volume === null && a.issue === null)
   )
   const archiveArticles = articles.filter(
     a => !(a.volume === journal.current_volume && a.issue === journal.current_issue)
@@ -145,7 +144,7 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
               ) : (
                 <div className="space-y-4">
                   {currentArticles.map(article => (
-                    <ArticleCard key={article.id} article={article} accentColor={journal.accent_color} />
+                    <ArticleCard key={article.id} article={article} accentColor={journal.accent_color} journalSlug={journal.slug} />
                   ))}
                 </div>
               )}
@@ -157,7 +156,7 @@ export default async function JournalPage({ params }: { params: Promise<{ slug: 
                 <h2 className="text-xl font-bold text-[#0f2744] mb-5">Archives</h2>
                 <div className="space-y-4">
                   {archiveArticles.map(article => (
-                    <ArticleCard key={article.id} article={article} accentColor={journal.accent_color} />
+                    <ArticleCard key={article.id} article={article} accentColor={journal.accent_color} journalSlug={journal.slug} />
                   ))}
                 </div>
               </section>

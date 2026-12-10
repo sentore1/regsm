@@ -2,8 +2,6 @@ import Link from 'next/link'
 import { BookOpen, Users, Award, Globe, Target, Lightbulb, Shield } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 
-export const instant = false
-
 export const metadata = {
   title: 'About REGSM Publishing',
   description: 'Learn about REGSM Publishing — our mission, history, and the team behind peer-reviewed open access journals.',

@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
-import { FileText, Clock, CheckCircle, XCircle, RefreshCw, BookOpen, Plus } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { FileText, Clock, CheckCircle, XCircle, RefreshCw, BookOpen, Plus, LogOut, Trash2 } from 'lucide-react'
 
 type Submission = {
   id: string
@@ -11,6 +12,7 @@ type Submission = {
   status: string
   created_at: string
   authors_list: string
+  review_comment: string | null
 }
 
 type Journal = {
@@ -24,15 +26,16 @@ type Journal = {
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: any }> = {
-  submitted:          { label: 'Submitted',          color: 'bg-blue-100 text-blue-700',      icon: Clock },
-  under_review:       { label: 'Under Review',       color: 'bg-yellow-100 text-yellow-700',  icon: RefreshCw },
-  revisions_required: { label: 'Revisions Required', color: 'bg-orange-100 text-orange-700',  icon: RefreshCw },
-  accepted:           { label: 'Accepted',           color: 'bg-green-100 text-green-700',    icon: CheckCircle },
-  published:          { label: 'Published',          color: 'bg-emerald-100 text-emerald-700', icon: BookOpen },
-  rejected:           { label: 'Rejected',           color: 'bg-red-100 text-red-700',        icon: XCircle },
+  submitted:          { label: 'Submitted',          color: 'bg-blue-600 text-white',        icon: Clock },
+  under_review:       { label: 'Under Review',       color: 'bg-yellow-500 text-white',      icon: RefreshCw },
+  revisions_required: { label: 'Revisions Required', color: 'bg-orange-600 text-white',      icon: RefreshCw },
+  accepted:           { label: 'Accepted',           color: 'bg-green-600 text-white',       icon: CheckCircle },
+  published:          { label: 'Published',          color: 'bg-emerald-700 text-white',     icon: BookOpen },
+  rejected:           { label: 'Rejected',           color: 'bg-red-600 text-white',         icon: XCircle },
 }
 
 export default function DashboardPage() {
+  const router = useRouter()
   const [user,        setUser]        = useState<any>(null)
   const [profile,     setProfile]     = useState<any>(null)
   const [submissions, setSubmissions] = useState<Submission[]>([])
@@ -65,6 +68,20 @@ export default function DashboardPage() {
     </div>
   )
 
+  async function deleteSubmission(id: string) {
+    if (!confirm('Are you sure you want to delete this submission? This cannot be undone.')) return
+    const supabase = createClient()
+    const { error } = await supabase.from('submissions').delete().eq('id', id)
+    if (error) { alert('Failed to delete: ' + error.message); return }
+    setSubmissions(prev => prev.filter(s => s.id !== id))
+  }
+
+  async function signOut() {
+    const supabase = createClient()
+    await supabase.auth.signOut()
+    router.push('/')
+    router.refresh()
+  }
   if (!user) return (
     <div className="min-h-[60vh] flex items-center justify-center px-4">
       <div className="text-center max-w-sm">
@@ -106,18 +123,20 @@ export default function DashboardPage() {
             <p className="text-white/60 text-sm mt-1">{profile?.affiliation ?? 'No affiliation set'}</p>
           </div>
           <div className="hidden sm:flex gap-3 items-center">
-            {journals.slice(0, 2).map(j => (
-              <Link key={j.id} href={`/journals/${j.slug}/submit`}
-                className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-medium px-3 py-2 rounded-lg transition-colors">
-                <Plus className="w-3.5 h-3.5" /> Submit to {j.short_name}
-              </Link>
-            ))}
+            <Link href="/dashboard/submit"
+              className="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+              <Plus className="w-3.5 h-3.5" /> New Submission
+            </Link>
             {isAdmin && (
               <Link href="/admin"
                 className="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
                 Admin Panel →
               </Link>
             )}
+            <button onClick={signOut}
+              className="flex items-center gap-1.5 bg-red-500 hover:bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+              <LogOut className="w-3.5 h-3.5" /> Sign Out
+            </button>
           </div>
         </div>
       </div>
@@ -128,7 +147,7 @@ export default function DashboardPage() {
           {Object.entries(STATUS_CONFIG).map(([key, cfg]) => {
             const Icon = cfg.icon
             return (
-              <div key={key} className="bg-white rounded-xl border border-gray-200 p-4 text-center">
+              <div key={key} className="bg-white rounded-xl shadow-sm p-4 text-center">
                 <Icon className="w-4 h-4 mx-auto mb-1.5 text-gray-400" />
                 <div className="text-2xl font-bold text-[#0f2744]">{statusCounts[key] ?? 0}</div>
                 <div className="text-[11px] text-gray-500 mt-0.5 leading-tight">{cfg.label}</div>
@@ -140,7 +159,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Submissions list */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
               <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
                 <h2 className="font-bold text-[#0f2744]">My Submissions</h2>
                 <span className="text-xs text-gray-400">{submissions.length} total</span>
@@ -151,12 +170,10 @@ export default function DashboardPage() {
                   <FileText className="w-10 h-10 text-gray-300 mx-auto mb-3" />
                   <p className="text-gray-500 text-sm font-medium">No submissions yet</p>
                   <p className="text-gray-400 text-xs mt-1 mb-5">Submit your first manuscript to get started</p>
-                  {journals[0] && (
-                    <Link href={`/journals/${journals[0].slug}/submit`}
-                      className="bg-[#0f2744] text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-[#1a3a5c] transition-colors">
-                      Submit Manuscript
-                    </Link>
-                  )}
+                  <Link href="/dashboard/submit"
+                    className="bg-[#0f2744] text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-[#1a3a5c] transition-colors">
+                    Submit Manuscript
+                  </Link>
                 </div>
               ) : (
                 <div className="divide-y divide-gray-100">
@@ -172,6 +189,25 @@ export default function DashboardPage() {
                             <p className="text-xs text-gray-400">
                               {journal?.short_name ?? sub.journal_slug} · {new Date(sub.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                             </p>
+                            {/* Review comment — shown to author when status is revisions_required or any status with a comment */}
+                            {sub.review_comment && (
+                              <div className="mt-2 bg-orange-600 rounded-lg px-3 py-2.5">
+                                <p className="text-[11px] font-semibold text-white mb-1 uppercase tracking-wide">Editor Comment</p>
+                                <p className="text-xs text-white leading-relaxed">{sub.review_comment}</p>
+                              </div>
+                            )}
+                            <div className="flex items-center gap-2 mt-3">
+                              {sub.status === 'revisions_required' && (
+                                <Link href={`/dashboard/resubmit/${sub.id}`}
+                                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#0f2744] hover:bg-[#1a3a5c] px-3 py-1.5 rounded-lg transition-colors">
+                                  <RefreshCw className="w-3 h-3" /> Edit & Resubmit
+                                </Link>
+                              )}
+                              <button onClick={() => deleteSubmission(sub.id)}
+                                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg transition-colors">
+                                <Trash2 className="w-3 h-3" /> Delete
+                              </button>
+                            </div>
                           </div>
                           <span className={`shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full ${cfg.color}`}>
                             <Icon className="w-3 h-3" /> {cfg.label}
@@ -188,7 +224,7 @@ export default function DashboardPage() {
           {/* Sidebar */}
           <div className="space-y-4">
             {/* Quick submit */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-5">
+            <div className="bg-white rounded-2xl shadow-sm p-5">
               <h3 className="font-bold text-[#0f2744] mb-4 text-sm">Submit to a Journal</h3>
               {journals.length === 0 ? (
                 <p className="text-xs text-gray-400">No journals available.</p>
@@ -217,7 +253,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Profile card */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-5">
+            <div className="bg-white rounded-2xl shadow-sm p-5">
               <h3 className="font-bold text-[#0f2744] mb-3 text-sm">Profile</h3>
               <div className="space-y-2 text-xs text-gray-600">
                 <div className="flex justify-between">

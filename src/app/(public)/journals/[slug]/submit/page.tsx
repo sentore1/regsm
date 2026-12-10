@@ -1,10 +1,8 @@
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import SubmitClient from './SubmitClient'
-
 import { createStaticClient } from '@/lib/supabase/static'
-
-export const instant = false
+import { connection } from 'next/server'
 
 export async function generateStaticParams() {
   const sb = createStaticClient()
@@ -13,6 +11,7 @@ export async function generateStaticParams() {
 }
 
 export default async function SubmitPage({ params }: { params: Promise<{ slug: string }> }) {
+  await connection()
   const { slug } = await params
   const sb = await createClient()
   const { data: journal } = await sb

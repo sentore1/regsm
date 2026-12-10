@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Save, Trash2, Globe } from 'lucide-react'
+import ImageUpload from '@/components/ui/ImageUpload'
 
 type ArticleFormProps = {
   initial?: any
@@ -12,9 +13,9 @@ type ArticleFormProps = {
 const BLANK = {
   journal_id: '',
   title: '',
-  authors: '',       // comma-separated string in form
+  authors: '',
   abstract: '',
-  keywords: '',      // comma-separated string in form
+  keywords: '',
   doi: '',
   pages: '',
   volume: '',
@@ -23,6 +24,7 @@ const BLANK = {
   status: 'draft',
   pdf_url: '',
   submission_id: '',
+  cover_image_url: null as string | null,
 }
 
 export default function ArticleForm({ initial, mode }: ArticleFormProps) {
@@ -170,10 +172,20 @@ export default function ArticleForm({ initial, mode }: ArticleFormProps) {
         <F label="PDF / Full-text URL" field="pdf_url" placeholder="https://…" />
       </section>
 
+      {/* Cover image */}
+      <section className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+        <h2 className="font-bold text-gray-900 text-sm uppercase tracking-wider">Cover Image</h2>
+        <ImageUpload
+          value={form.cover_image_url ?? null}
+          onChange={url => set('cover_image_url', url)}
+          folder="articles"
+          label="Article Cover Image (optional — shown on landing page cards)"
+        />
+      </section>
+
       {/* Volume / issue */}
       <section className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
-        <h2 className="font-bold text-gray-900 text-sm uppercase tracking-wider">Issue Placement</h2>
-        {selectedJournal && (
+        <h2 className="font-bold text-gray-900 text-sm uppercase tracking-wider">Issue Placement</h2>        {selectedJournal && (
           <p className="text-xs text-gray-400">
             Current issue: Vol. {selectedJournal.current_volume}, No. {selectedJournal.current_issue} ({selectedJournal.current_year})
           </p>

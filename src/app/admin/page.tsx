@@ -59,10 +59,10 @@ export default function AdminOverview() {
         {/* Stat cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: 'Journals',    value: stats.journals,    icon: BookOpen, href: '/admin/journals',    color: 'bg-blue-50 text-blue-600' },
-            { label: 'Articles',    value: stats.articles,    icon: FileText, href: '/admin/articles',    color: 'bg-emerald-50 text-emerald-600' },
-            { label: 'Submissions', value: stats.submissions, icon: Inbox,    href: '/admin/submissions', color: 'bg-orange-50 text-orange-600' },
-            { label: 'Users',       value: stats.users,       icon: Users,    href: '/admin/users',       color: 'bg-purple-50 text-purple-600' },
+            { label: 'Journals',    value: stats.journals,    icon: BookOpen, href: '/admin/journals',    color: 'bg-blue-600 text-white' },
+            { label: 'Articles',    value: stats.articles,    icon: FileText, href: '/admin/articles',    color: 'bg-emerald-600 text-white' },
+            { label: 'Submissions', value: stats.submissions, icon: Inbox,    href: '/admin/submissions', color: 'bg-orange-500 text-white' },
+            { label: 'Users',       value: stats.users,       icon: Users,    href: '/admin/users',       color: 'bg-purple-600 text-white' },
           ].map(({ label, value, icon: Icon, href, color }) => (
             <Link key={label} href={href}
               className="bg-white rounded-xl border border-gray-200 p-5 flex items-center gap-4 hover:shadow-md transition-shadow group">

@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function SiteFooter() {
   return (
-    <footer id="footer" className="bg-[#f7f8fa] border-t border-gray-200/80 pt-14 pb-10">
+    <footer id="footer" className="bg-white border-t border-gray-200/80 pt-14 pb-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* 5-column links */}

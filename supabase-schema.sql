@@ -67,6 +67,7 @@ create table if not exists submissions (
   status text default 'submitted' check (status in ('submitted','under_review','revisions_required','accepted','published','rejected')),
   cover_letter text,
   editor_notes text,
+  review_comment text,
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
@@ -166,7 +167,7 @@ create policy "Admins see all reviews"         on reviews for select using (is_a
 -- ─────────────────────────────────────────────
 grant select on journals        to anon, authenticated;
 grant select on editorial_board to anon, authenticated;
-grant select on articles        to anon, authenticated;
+grant select, insert, update, delete on articles to anon, authenticated;
 
 grant select, insert, update on submissions to authenticated;
 grant select, insert, update on reviews     to authenticated;

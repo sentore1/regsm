@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Save, Trash2, Plus, X } from 'lucide-react'
+import ImageUpload from '@/components/ui/ImageUpload'
 
 type BoardMember = { name: string; role: string; affiliation: string }
 
@@ -17,7 +18,7 @@ const BLANK: any = {
   description: '', scope: '', cover_color: '#1e3a5f', accent_color: '#c9a84c',
   frequency: 'Biannual', impact_factor: '', current_volume: 1, current_issue: 1,
   current_year: new Date().getFullYear(), editor: '', editor_affiliation: '',
-  publication_types: '', active: true,
+  publication_types: '', active: true, cover_image_url: null,
 }
 
 export default function JournalForm({ initial, boardInitial, mode }: JournalFormProps) {
@@ -197,6 +198,14 @@ export default function JournalForm({ initial, boardInitial, mode }: JournalForm
           </div>
           <span className="text-white font-semibold text-sm">{form.name || 'Journal Name'}</span>
         </div>
+
+        {/* Cover image */}
+        <ImageUpload
+          value={form.cover_image_url ?? null}
+          onChange={url => set('cover_image_url', url)}
+          folder="journals"
+          label="Cover Image (optional — replaces colour background on cards)"
+        />
       </section>
 
       {/* Editorial board */}

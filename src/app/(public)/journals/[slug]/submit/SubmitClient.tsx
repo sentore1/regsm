@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { CheckCircle, Upload, FileText, ClipboardList, ChevronRight, ChevronLeft } from 'lucide-react'
@@ -40,6 +40,29 @@ export default function SubmitClient({ journal }: { journal: Journal }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitted,  setSubmitted]  = useState(false)
   const [error,      setError]      = useState('')
+  const [authChecked, setAuthChecked] = useState(false)
+
+  // Guard: redirect to login if not signed in
+  useEffect(() => {
+    async function checkAuth() {
+      const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        router.replace(`/auth/login?next=/journals/${journal.slug}/submit`)
+        return
+      }
+      setAuthChecked(true)
+    }
+    checkAuth()
+  }, [router, journal.slug])
+
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="w-8 h-8 border-2 border-[#0f2744] border-t-transparent rounded-full animate-spin" />
+      </div>
+    )
+  }
 
   const allChecked = checklist.every(Boolean)
   const pubTypes: string[] = Array.isArray(journal.publication_types) ? journal.publication_types : []
@@ -52,6 +75,21 @@ export default function SubmitClient({ journal }: { journal: Journal }) {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { router.push('/auth/login'); return }
 
+      // Upload file to Storage if one was selected
+      let file_url: string | null = null
+      let file_name: string | null = null
+      if (file) {
+        const ext = file.name.split('.').pop()
+        const path = `${user.id}/${Date.now()}.${ext}`
+        const { error: upErr } = await supabase.storage
+          .from('manuscripts')
+          .upload(path, file, { upsert: true })
+        if (upErr) throw new Error('File upload failed: ' + upErr.message)
+        const { data: urlData } = supabase.storage.from('manuscripts').getPublicUrl(path)
+        file_url  = urlData.publicUrl
+        file_name = file.name
+      }
+
       const { error: err } = await supabase.from('submissions').insert({
         journal_slug: journal.slug,
         journal_id:   journal.id,
@@ -61,7 +99,8 @@ export default function SubmitClient({ journal }: { journal: Journal }) {
         keywords:     form.keywords,
         authors_list: form.authors,
         cover_letter: form.coverLetter,
-        file_name:    file?.name ?? null,
+        file_name,
+        file_url,
         status:       'submitted',
       })
       if (err) throw err
@@ -77,8 +116,9 @@ export default function SubmitClient({ journal }: { journal: Journal }) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-5">
-            <CheckCircle className="w-8 h-8 text-green-600" />
+          <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
+            style={{ backgroundColor: journal.cover_color }}>
+            <CheckCircle className="w-8 h-8 text-white" />
           </div>
           <h2 className="text-2xl font-bold text-[#0f2744] mb-3">Submission Received!</h2>
           <p className="text-gray-500 text-sm mb-6 leading-relaxed">

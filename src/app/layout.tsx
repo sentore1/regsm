@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
-import { Inter, Alice } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
-import SiteNav from '@/components/layout/SiteNav'
-import SiteFooter from '@/components/layout/SiteFooter'
 
-const inter = Inter({ subsets: ['latin'] })
-const alice = Alice({ subsets: ['latin'], weight: '400', variable: '--font-alice' })
+const inter = localFont({
+  src: '../../public/fonts/inter-var.woff2',
+  display: 'swap',
+})
+
+const alice = localFont({
+  src: '../../public/fonts/alice-400.woff2',
+  display: 'swap',
+  variable: '--font-alice',
+})
 
 export const metadata: Metadata = {
   title: 'REGSM Publishing — Multi-Journal Academic Platform',
@@ -21,9 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.className} ${alice.variable} antialiased bg-white text-gray-900 flex flex-col min-h-screen`}>
-        <SiteNav />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   )
