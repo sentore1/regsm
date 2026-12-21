@@ -12,8 +12,8 @@ export default function SiteFooter() {
           <div>
             <h3 className="font-semibold text-[#111827] mb-3.5">Journals</h3>
             <ul className="space-y-2.5 text-[#6b7280]">
-              <li><Link href="/journals/afrotropical-environment-and-wildlife" className="hover:text-[#111827] transition-colors">AEW</Link></li>
-              <li><Link href="/journals/issues-and-perspectives-on-african-science" className="hover:text-[#111827] transition-colors">IPAS</Link></li>
+              <li><Link href="/journals/afrotropical-environment-and-wildlife" className="hover:text-[#111827] transition-colors">Afrotropical Environment and Wildlife</Link></li>
+              <li><Link href="/journals/issues-and-perspectives-on-african-science" className="hover:text-[#111827] transition-colors">Issues and Perspectives on African Science</Link></li>
               <li><Link href="/journals/theriologica-africana" className="hover:text-[#111827] transition-colors">Theriologica Africana</Link></li>
             </ul>
           </div>
