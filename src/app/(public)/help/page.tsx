@@ -96,20 +96,17 @@ export default function HelpPage() {
       <section
         className="relative text-white pt-16 pb-24"
         style={{
-          backgroundColor: '#025134',
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+          backgroundColor: '#1e3a8a',
         }}
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-emerald-300/80 mb-4">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-300/80 mb-4">
             Support
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-4">
             Help Centre
           </h1>
-          <p className="text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed mb-8 max-w-lg mx-auto">
+          <p className="text-sm sm:text-[15px] text-blue-100/80 leading-relaxed mb-8 max-w-lg mx-auto">
             Step-by-step guides for every part of the REGSM submission process — from creating
             your account to sharing your published article.
           </p>
@@ -123,7 +120,7 @@ export default function HelpPage() {
             />
             <Link
               href="/contact"
-              className="bg-[#025134] hover:bg-[#01442b] text-white text-sm font-medium px-5 py-3.5 transition-colors shrink-0"
+              className="bg-[#1e3a8a] hover:bg-[#1e40af] text-white text-sm font-medium px-5 py-3.5 transition-colors shrink-0"
             >
               Ask us
             </Link>
@@ -134,7 +131,7 @@ export default function HelpPage() {
       {/* Popular articles */}
       <section className="bg-white border-b border-gray-200/60 py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#025134] mb-5">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#1e3a8a] mb-5">
             Most read
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -146,7 +143,7 @@ export default function HelpPage() {
               >
                 <div>
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af]">{category}</span>
-                  <p className="text-xs font-medium text-[#111827] mt-0.5 leading-snug group-hover:text-[#025134] transition-colors">
+                  <p className="text-xs font-medium text-[#111827] mt-0.5 leading-snug group-hover:text-[#1e3a8a] transition-colors">
                     {title}
                   </p>
                 </div>
@@ -161,7 +158,7 @@ export default function HelpPage() {
       <section className="bg-[#f7f8fa] py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#025134] mb-2">
+            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#1e3a8a] mb-2">
               Browse by topic
             </span>
             <h2 className="text-2xl sm:text-[28px] font-bold text-[#111827] tracking-tight">
@@ -175,8 +172,8 @@ export default function HelpPage() {
                 className="bg-white rounded-xl border border-gray-200/75 overflow-hidden hover:shadow-md transition-all"
               >
                 <div className="px-5 pt-5 pb-4 border-b border-gray-100 flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 text-[#025134]" />
+                  <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-[#1e3a8a]" />
                   </div>
                   <h3 className="text-sm font-semibold text-[#111827]">{title}</h3>
                 </div>
@@ -185,9 +182,9 @@ export default function HelpPage() {
                     <li key={a}>
                       <a
                         href="#"
-                        className="flex items-center gap-2 text-xs text-[#374151] hover:text-[#025134] py-1.5 transition-colors group"
+                        className="flex items-center gap-2 text-xs text-[#374151] hover:text-[#1e3a8a] py-1.5 transition-colors group"
                       >
-                        <ChevronRight className="w-3 h-3 text-[#9ca3af] group-hover:text-[#025134] shrink-0 transition-colors" />
+                        <ChevronRight className="w-3 h-3 text-[#9ca3af] group-hover:text-[#1e3a8a] shrink-0 transition-colors" />
                         {a}
                       </a>
                     </li>
@@ -202,16 +199,10 @@ export default function HelpPage() {
       {/* Still need help */}
       <section className="bg-white border-t border-gray-200/60 py-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#025134] rounded-2xl p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-              backgroundSize: '48px 48px',
-            }}
-          >
+          <div className="bg-[#1e3a8a] rounded-2xl p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="text-lg font-bold mb-1 tracking-tight">Still need help?</h2>
-              <p className="text-sm text-emerald-100/80">
+              <p className="text-sm text-blue-100/80">
                 If you can't find the answer here, our support team usually replies within 2 business days.
               </p>
             </div>
@@ -224,7 +215,7 @@ export default function HelpPage() {
               </Link>
               <Link
                 href="/contact"
-                className="px-4 py-2 bg-white text-[#025134] text-xs font-semibold rounded-md hover:bg-emerald-50 transition-colors"
+                className="px-4 py-2 bg-white text-[#1e3a8a] text-xs font-semibold rounded-md hover:bg-blue-50 transition-colors"
               >
                 Contact us
               </Link>

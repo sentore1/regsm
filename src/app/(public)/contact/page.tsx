@@ -50,20 +50,17 @@ export default function ContactPage() {
       <section
         className="relative text-white pt-16 pb-20"
         style={{
-          backgroundColor: '#025134',
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+          backgroundColor: '#1e3a8a',
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-emerald-300/80 mb-4">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-300/80 mb-4">
             Support
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-4">
             Contact Us
           </h1>
-          <p className="max-w-lg text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed">
+          <p className="max-w-lg text-sm sm:text-[15px] text-blue-100/80 leading-relaxed">
             Our editorial and support teams are here to help. Choose the right team below, or
             send a message and we will route it for you.
           </p>
@@ -78,15 +75,15 @@ export default function ContactPage() {
                 key={title}
                 className="bg-white rounded-xl border border-gray-200/75 p-5 flex gap-4"
               >
-                <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4 text-[#025134]" />
+                <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4 text-[#1e3a8a]" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#111827] mb-0.5">{title}</p>
                   <p className="text-xs text-[#6b7280] leading-relaxed mb-2">{description}</p>
                   <a
                     href={`mailto:${addr}`}
-                    className="text-xs font-medium text-[#025134] hover:underline truncate block"
+                    className="text-xs font-medium text-[#1e3a8a] hover:underline truncate block"
                   >
                     {addr}
                   </a>
@@ -105,7 +102,7 @@ export default function ContactPage() {
             {/* Info panel */}
             <div className="lg:col-span-2 space-y-6">
               <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#025134] mb-2">
+                <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#1e3a8a] mb-2">
                   Response times
                 </span>
                 <h2 className="text-xl font-bold text-[#111827] tracking-tight">
@@ -123,7 +120,7 @@ export default function ContactPage() {
                     className="bg-[#f7f8fa] rounded-xl border border-gray-200/75 px-4 py-3 flex justify-between items-center gap-4"
                   >
                     <span className="text-xs text-[#374151]">{label}</span>
-                    <span className="text-[11px] font-semibold text-[#025134] shrink-0">{time}</span>
+                    <span className="text-[11px] font-semibold text-[#1e3a8a] shrink-0">{time}</span>
                   </div>
                 ))}
               </div>
@@ -132,7 +129,7 @@ export default function ContactPage() {
                 <p className="text-xs text-[#6b7280] mb-3">Most common questions are already answered in our help centre.</p>
                 <Link
                   href="/help"
-                  className="text-xs font-medium text-[#025134] hover:underline"
+                  className="text-xs font-medium text-[#1e3a8a] hover:underline"
                 >
                   Visit the Help Centre →
                 </Link>
@@ -143,8 +140,8 @@ export default function ContactPage() {
             <div className="lg:col-span-3">
               {submitted ? (
                 <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center shadow-sm">
-                  <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle className="w-6 h-6 text-[#025134]" />
+                  <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle className="w-6 h-6 text-[#1e3a8a]" />
                   </div>
                   <h3 className="text-base font-bold text-[#111827] mb-2">Message received</h3>
                   <p className="text-sm text-[#6b7280] mb-6">
@@ -152,7 +149,7 @@ export default function ContactPage() {
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setName(''); setEmail(''); setMessage(''); setTopic('') }}
-                    className="text-xs font-medium text-[#025134] hover:underline"
+                    className="text-xs font-medium text-[#1e3a8a] hover:underline"
                   >
                     Send another message
                   </button>
@@ -175,7 +172,7 @@ export default function ContactPage() {
                           onClick={() => setTopic(value)}
                           className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border text-xs font-medium transition-all text-left ${
                             topic === value
-                              ? 'border-[#025134] bg-emerald-50 text-[#025134]'
+                              ? 'border-[#1e3a8a] bg-blue-50 text-[#1e3a8a]'
                               : 'border-gray-200 text-[#374151] hover:border-gray-300 hover:bg-gray-50'
                           }`}
                         >
@@ -196,7 +193,7 @@ export default function ContactPage() {
                         value={name}
                         onChange={e => setName(e.target.value)}
                         placeholder="Dr. Jane Smith"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#025134] focus:ring-1 focus:ring-[#025134] transition-colors"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a] transition-colors"
                       />
                     </div>
                     <div>
@@ -207,7 +204,7 @@ export default function ContactPage() {
                         value={email}
                         onChange={e => setEmail(e.target.value)}
                         placeholder="you@university.edu"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#025134] focus:ring-1 focus:ring-[#025134] transition-colors"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a] transition-colors"
                       />
                     </div>
                   </div>
@@ -221,14 +218,14 @@ export default function ContactPage() {
                       value={message}
                       onChange={e => setMessage(e.target.value)}
                       placeholder="Describe your question or issue in as much detail as possible…"
-                      className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#025134] focus:ring-1 focus:ring-[#025134] transition-colors resize-none"
+                      className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a] transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full flex items-center justify-center gap-2 bg-[#025134] hover:bg-[#01442b] disabled:opacity-60 text-white font-semibold py-2.5 rounded-lg text-sm transition-colors"
+                    className="w-full flex items-center justify-center gap-2 bg-[#1e3a8a] hover:bg-[#1e40af] disabled:opacity-60 text-white font-semibold py-2.5 rounded-lg text-sm transition-colors"
                   >
                     {loading ? (
                       <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -102,11 +102,11 @@ function AccordionItem({ q, a }: { q: string; a: string }) {
         onClick={() => setOpen(!open)}
         className="w-full flex items-start justify-between gap-4 py-4 text-left"
       >
-        <span className={`text-sm font-medium transition-colors ${open ? 'text-[#025134]' : 'text-[#111827]'}`}>
+        <span className={`text-sm font-medium transition-colors ${open ? 'text-[#1e3a8a]' : 'text-[#111827]'}`}>
           {q}
         </span>
         <ChevronDown
-          className={`w-4 h-4 shrink-0 mt-0.5 text-[#9ca3af] transition-transform ${open ? 'rotate-180 text-[#025134]' : ''}`}
+          className={`w-4 h-4 shrink-0 mt-0.5 text-[#9ca3af] transition-transform ${open ? 'rotate-180 text-[#1e3a8a]' : ''}`}
         />
       </button>
       {open && (
@@ -127,20 +127,17 @@ export default function FaqPage() {
       <section
         className="relative text-white pt-16 pb-20"
         style={{
-          backgroundColor: '#025134',
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+          backgroundColor: '#1e3a8a',
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-emerald-300/80 mb-4">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-300/80 mb-4">
             Support
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-4">
             Frequently Asked Questions
           </h1>
-          <p className="max-w-lg text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed">
+          <p className="max-w-lg text-sm sm:text-[15px] text-blue-100/80 leading-relaxed">
             Quick answers to the most common questions about submitting, peer review, publication, and your author account.
           </p>
         </div>
@@ -156,7 +153,7 @@ export default function FaqPage() {
                 onClick={() => setActiveGroup(group)}
                 className={`shrink-0 px-4 py-3 text-xs font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeGroup === group
-                    ? 'border-[#025134] text-[#025134]'
+                    ? 'border-[#1e3a8a] text-[#1e3a8a]'
                     : 'border-transparent text-[#6b7280] hover:text-[#111827]'
                 }`}
               >
@@ -185,8 +182,8 @@ export default function FaqPage() {
                         onClick={() => setActiveGroup(group)}
                         className={`w-full flex items-center justify-between gap-2 text-xs py-1.5 px-2 rounded-md transition-colors text-left ${
                           activeGroup === group
-                            ? 'bg-white border border-gray-200 text-[#025134] font-semibold'
-                            : 'text-[#374151] hover:text-[#025134]'
+                            ? 'bg-white border border-gray-200 text-[#1e3a8a] font-semibold'
+                            : 'text-[#374151] hover:text-[#1e3a8a]'
                         }`}
                       >
                         <span>{group}</span>
