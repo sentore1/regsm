@@ -82,7 +82,7 @@ export default function HomeClient({
         }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center mt-10 sm:mt-14">
           <h1 className="text-2xl sm:text-3xl font-bold text-black leading-tight tracking-tight mb-4">
-            Peer-reviewed journals across<br />disciplines for african science.
+            Peer-reviewed journals across<br />disciplines for African science.
           </h1>
           <p className="max-w-xl mx-auto text-xs sm:text-sm md:text-[15px] text-gray-700 leading-relaxed font-normal mb-6">
             Submit, review, and discover cutting-edge research.
