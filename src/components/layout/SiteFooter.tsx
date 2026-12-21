@@ -5,18 +5,8 @@ export default function SiteFooter() {
     <footer id="footer" className="bg-white border-t border-gray-200/80 pt-14 pb-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* 5-column links */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 pb-12 border-b border-gray-200/80 text-xs">
-
-          {/* Company */}
-          <div>
-            <h3 className="font-semibold text-[#111827] mb-3.5">Company</h3>
-            <ul className="space-y-2.5 text-[#6b7280]">
-              <li><Link href="/about" className="hover:text-[#111827] transition-colors">About REGSM</Link></li>
-              <li><Link href="/editorial-policies" className="hover:text-[#111827] transition-colors">Editorial Policies</Link></li>
-              <li><Link href="/open-access" className="hover:text-[#111827] transition-colors">Open Access</Link></li>
-            </ul>
-          </div>
+        {/* 4-column links */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 pb-12 border-b border-gray-200/80 text-xs">
 
           {/* Journals */}
           <div>
@@ -73,7 +63,7 @@ export default function SiteFooter() {
 
         {/* Copyright bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b7280]">
-          <div>© 2026 REGSM Publishing. All rights reserved.</div>
+          <div>© 2026 Regional Science Media. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-[#111827] transition-colors">Terms of Service</a>
             <a href="#" className="hover:text-[#111827] transition-colors">Privacy Policy</a>

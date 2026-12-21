@@ -14,7 +14,7 @@ const alice = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'REGSM Publishing — Multi-Journal Academic Platform',
+  title: 'Regional Science Media — Multi-Journal Academic Platform',
   description: 'Regional Science & Management Publishing — peer-reviewed journals across disciplines.',
   icons: {
     icon: '/favicon.png',

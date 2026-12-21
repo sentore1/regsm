@@ -73,16 +73,16 @@ function StatusPipeline({ current }: { current: string }) {
           <div key={s} className="flex items-center shrink-0">
             <div className={`flex flex-col items-center gap-1 ${active ? 'opacity-100' : reached ? 'opacity-80' : 'opacity-30'}`}>
               <div className={`w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all ${
-                active ? 'border-[#025134] bg-[#025134]' : reached ? 'border-[#025134] bg-white' : 'border-gray-200 bg-white'
+                active ? 'border-[#0083FF] bg-[#0083FF]' : reached ? 'border-[#0083FF] bg-white' : 'border-gray-200 bg-white'
               }`}>
-                <Icon className={`w-3.5 h-3.5 ${active ? 'text-white' : reached ? 'text-[#025134]' : 'text-gray-300'}`} />
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-white' : reached ? 'text-[#0083FF]' : 'text-gray-300'}`} />
               </div>
-              <span className={`text-[9px] font-medium whitespace-nowrap ${active ? 'text-[#025134]' : reached ? 'text-[#374151]' : 'text-[#9ca3af]'}`}>
+              <span className={`text-[9px] font-medium whitespace-nowrap ${active ? 'text-[#0083FF]' : reached ? 'text-[#374151]' : 'text-[#9ca3af]'}`}>
                 {cfg.label}
               </span>
             </div>
             {i < statusOrder.length - 1 && (
-              <div className={`w-8 h-0.5 mb-4 mx-0.5 shrink-0 ${statusOrder.indexOf(current) > i ? 'bg-[#025134]' : 'bg-gray-200'}`} />
+              <div className={`w-8 h-0.5 mb-4 mx-0.5 shrink-0 ${statusOrder.indexOf(current) > i ? 'bg-[#0083FF]' : 'bg-gray-200'}`} />
             )}
           </div>
         )
@@ -119,20 +119,17 @@ export default function TrackPage() {
       <section
         className="relative text-white pt-16 pb-20"
         style={{
-          backgroundColor: '#025134',
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+          backgroundColor: '#0083FF',
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-emerald-300/80 mb-4">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-200 mb-4">
             Authors
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-4">
             Track Your Submission
           </h1>
-          <p className="max-w-lg text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed">
+          <p className="max-w-lg text-sm sm:text-[15px] text-blue-100 leading-relaxed">
             Check the real-time status of every manuscript you have submitted to a REGSM journal.
           </p>
         </div>
@@ -144,7 +141,7 @@ export default function TrackPage() {
           {/* Loading */}
           {loading && (
             <div className="flex justify-center py-24">
-              <div className="w-8 h-8 border-2 border-[#025134] border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-2 border-[#0083FF] border-t-transparent rounded-full animate-spin" />
             </div>
           )}
 
@@ -152,7 +149,7 @@ export default function TrackPage() {
           {!loading && !user && (
             <div className="max-w-md mx-auto text-center pt-16">
               <div className="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center mx-auto mb-4">
-                <Clock className="w-6 h-6 text-[#025134]" />
+                <Clock className="w-6 h-6 text-[#0083FF]" />
               </div>
               <h2 className="text-lg font-bold text-[#111827] mb-2">Sign in to track submissions</h2>
               <p className="text-sm text-[#6b7280] mb-7 leading-relaxed">
@@ -162,7 +159,7 @@ export default function TrackPage() {
               <div className="flex items-center justify-center gap-3">
                 <Link
                   href="/auth/login"
-                  className="px-5 py-2.5 bg-[#025134] text-white text-sm font-semibold rounded-md hover:bg-[#01442b] transition-colors"
+                  className="px-5 py-2.5 bg-[#0083FF] text-white text-sm font-semibold rounded-md hover:bg-[#0070DD] transition-colors"
                 >
                   Sign in
                 </Link>
@@ -180,7 +177,7 @@ export default function TrackPage() {
           {!loading && user && submissions.length === 0 && (
             <div className="max-w-md mx-auto text-center pt-16">
               <div className="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center mx-auto mb-4">
-                <FileText className="w-6 h-6 text-[#025134]" />
+                <FileText className="w-6 h-6 text-[#0083FF]" />
               </div>
               <h2 className="text-lg font-bold text-[#111827] mb-2">No submissions yet</h2>
               <p className="text-sm text-[#6b7280] mb-7 leading-relaxed">
@@ -189,7 +186,7 @@ export default function TrackPage() {
               <div className="flex items-center justify-center gap-3">
                 <Link
                   href="/#journals"
-                  className="px-5 py-2.5 bg-[#025134] text-white text-sm font-semibold rounded-md hover:bg-[#01442b] transition-colors"
+                  className="px-5 py-2.5 bg-[#0083FF] text-white text-sm font-semibold rounded-md hover:bg-[#0070DD] transition-colors"
                 >
                   Browse journals
                 </Link>
@@ -220,7 +217,7 @@ export default function TrackPage() {
                       key={sub.id}
                       onClick={() => setSelected(sub)}
                       className={`w-full text-left bg-white rounded-xl border p-4 transition-all hover:shadow-sm ${
-                        selected?.id === sub.id ? 'border-[#025134]/30 ring-1 ring-[#025134]/10' : 'border-gray-200/75'
+                        selected?.id === sub.id ? 'border-[#0083FF]/30 ring-1 ring-[#0083FF]/10' : 'border-gray-200/75'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2 mb-2">

@@ -6,12 +6,12 @@ const tabs = [
   { label: 'Current Issue', href: '' },
   { label: 'Archives', href: '#archives' },
   { label: 'Editorial Board', href: '#editorial-board' },
-  { label: 'Author Guidelines', href: '#author-guidelines' },
+  { label: 'General Guidelines', href: '#author-guidelines' },
 ]
 
 export default function JournalNav({ slug, accentColor }: { slug: string; accentColor: string }) {
   return (
-    <div className="bg-white border-b border-gray-200 sticky top-16 z-40">
+    <div className="bg-white border-b border-gray-200 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
           {tabs.map(tab => (

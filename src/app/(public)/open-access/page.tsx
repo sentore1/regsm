@@ -79,10 +79,7 @@ export default function OpenAccessPage() {
       <section
         className="relative text-white pt-16 pb-20"
         style={{
-          backgroundColor: '#025134',
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+          backgroundColor: '#0083FF',
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,7 +104,7 @@ export default function OpenAccessPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#025134] mb-2">
+            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#0083FF] mb-2">
               Why it matters
             </span>
             <h2 className="text-2xl sm:text-[28px] font-bold text-[#111827] tracking-tight">
@@ -121,7 +118,7 @@ export default function OpenAccessPage() {
                 className="bg-[#f7f8fa] rounded-xl border border-gray-200/75 p-6 flex gap-4"
               >
                 <div className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-[#025134]" />
+                  <Icon className="w-4 h-4 text-[#0083FF]" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-[#111827] mb-1">{title}</h3>
@@ -137,7 +134,7 @@ export default function OpenAccessPage() {
       <section className="bg-[#f7f8fa] border-t border-gray-200/60 py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#025134] mb-2">
+            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#0083FF] mb-2">
               Licensing
             </span>
             <h2 className="text-2xl sm:text-[28px] font-bold text-[#111827] tracking-tight mb-2">
@@ -154,14 +151,14 @@ export default function OpenAccessPage() {
                 key={name}
                 className={`rounded-xl border p-5 flex flex-col gap-3 ${
                   highlight
-                    ? 'bg-white border-[#025134]/20 ring-1 ring-[#025134]/10'
+                    ? 'bg-white border-[#0083FF]/20 ring-1 ring-[#0083FF]/10'
                     : 'bg-white border-gray-200/75'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-sm font-bold text-[#111827]">{name}</span>
                   {highlight && (
-                    <span className="text-[10px] font-semibold bg-emerald-100 text-[#025134] px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold bg-blue-100 text-[#0083FF] px-2 py-0.5 rounded-full">
                       Default
                     </span>
                   )}
@@ -190,7 +187,7 @@ export default function OpenAccessPage() {
       <section className="bg-white border-t border-gray-200/60 py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#025134] mb-2">
+            <span className="block text-[11px] font-semibold uppercase tracking-widest text-[#0083FF] mb-2">
               Common questions
             </span>
             <h2 className="text-2xl sm:text-[28px] font-bold text-[#111827] tracking-tight">
@@ -204,7 +201,7 @@ export default function OpenAccessPage() {
                 className="bg-[#f7f8fa] rounded-xl border border-gray-200/75 p-5"
               >
                 <div className="flex gap-3">
-                  <CheckCircle className="w-4 h-4 text-[#025134] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-4 h-4 text-[#0083FF] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-[#111827] mb-1.5">{q}</p>
                     <p className="text-xs text-[#6b7280] leading-relaxed">{a}</p>
@@ -217,7 +214,7 @@ export default function OpenAccessPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#025134] py-14">
+      <section className="bg-[#0083FF] py-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="text-xl font-bold text-white mb-1 tracking-tight">

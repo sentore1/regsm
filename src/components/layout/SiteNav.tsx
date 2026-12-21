@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, LogOut, LayoutDashboard, ChevronDown } from 'lucide-react'
+import { Menu, X, LogOut, LayoutDashboard, ChevronDown, ArrowRight } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 
@@ -81,23 +81,24 @@ export default function SiteNav() {
 
   return (
     <nav
-      className="text-white sticky top-0 z-50"
+      className="text-white z-50"
       style={{
-        backgroundColor: '#025134',
-        backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-        backgroundSize: '64px 64px',
+        backgroundColor: '#0083FF',
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14">
 
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2 focus:outline-none">
-          <span className="text-4xl text-white tracking-tight font-[family-name:var(--font-alice)]">REGSM</span>
-          <span className="hidden sm:inline text-white/50 font-normal text-sm">Publishing</span>
+          <span className="text-lg text-white tracking-tight font-semibold">Regional Science Media</span>
         </Link>
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6 text-[13px] font-medium text-white/85">
+
+          <Link href="/about-us" className="hover:text-white transition-colors">
+            About Us
+          </Link>
 
           {/* Journals dropdown */}
           <div ref={journalsRef} className="relative">
@@ -128,7 +129,7 @@ export default function SiteNav() {
                 ))}
                 <div className="border-t border-gray-100 mt-1 pt-1">
                   <Link href="/#journals" onClick={() => setJournalsOpen(false)}
-                    className="block px-4 py-2 text-xs font-semibold text-[#025134] hover:bg-gray-50 transition-colors">
+                    className="block px-4 py-2 text-xs font-semibold text-[#0083FF] hover:bg-gray-50 transition-colors">
                     Browse all journals →
                   </Link>
                 </div>
@@ -150,7 +151,7 @@ export default function SiteNav() {
                 {FOR_AUTHORS_LINKS.map(link => (
                   <Link key={link.href} href={link.href}
                     onClick={() => setAuthorsOpen(false)}
-                    className="block px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-50 hover:text-[#025134] font-medium transition-colors">
+                    className="block px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-50 hover:text-[#0083FF] font-medium transition-colors">
                     {link.label}
                   </Link>
                 ))}
@@ -183,11 +184,11 @@ export default function SiteNav() {
             <>
               <Link href="/auth/login"
                 className="text-[13px] font-medium text-white/90 hover:text-white transition-colors px-2 py-1.5">
-                Sign in
+                Login
               </Link>
               <Link href="/auth/register"
-                className="bg-white text-[#025134] hover:bg-emerald-50 text-[13px] font-semibold px-4 py-2 rounded-md shadow-sm transition-all">
-                Get started
+                className="flex items-center gap-1.5 text-[13px] font-semibold text-white hover:text-white/80 transition-colors px-2 py-1.5">
+                Get started <ArrowRight className="w-4 h-4" />
               </Link>
             </>
           )}
@@ -228,6 +229,13 @@ export default function SiteNav() {
               </Link>
             ))}
           </div>
+          <div className="pt-2 border-t border-white/10">
+            <Link href="/about-us"
+              className="block py-1.5 text-white/90 hover:text-white"
+              onClick={() => setMobileOpen(false)}>
+              About Us
+            </Link>
+          </div>
           <div className="pt-2 border-t border-white/10 flex items-center gap-3">
             {user ? (
               <>
@@ -241,8 +249,8 @@ export default function SiteNav() {
               </>
             ) : (
               <>
-                <Link href="/auth/login" className="text-white/90 text-xs font-medium px-3 py-2 border border-white/20 rounded-md" onClick={() => setMobileOpen(false)}>Sign in</Link>
-                <Link href="/auth/register" className="bg-white text-[#025134] text-xs font-semibold px-4 py-2 rounded-md" onClick={() => setMobileOpen(false)}>Get started</Link>
+                <Link href="/auth/login" className="text-white/90 text-xs font-medium px-3 py-2 border border-white/20 rounded-md" onClick={() => setMobileOpen(false)}>Login</Link>
+                <Link href="/auth/register" className="bg-white text-[#0083FF] text-xs font-semibold px-4 py-2 rounded-md" onClick={() => setMobileOpen(false)}>Get started</Link>
               </>
             )}
           </div>
