@@ -81,8 +81,8 @@ export default function HomeClient({
           backgroundColor: '#FFFFFF',
         }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center mt-10 sm:mt-14">
-          <h1 className="text-2xl sm:text-4xl md:text-[42px] font-semibold text-black leading-[1.18] tracking-tight mb-4">
-            Peer-reviewed journals across disciplines for african science.
+          <h1 className="text-2xl sm:text-3xl font-bold text-black leading-tight tracking-tight mb-4">
+            Peer-reviewed journals across<br />disciplines for african science.
           </h1>
           <p className="max-w-xl mx-auto text-xs sm:text-sm md:text-[15px] text-gray-700 leading-relaxed font-normal mb-6">
             Submit, review, and discover cutting-edge research.
@@ -169,7 +169,7 @@ export default function HomeClient({
       </section>
 
       {/* CTA section */}
-      <section className="bg-white pt-16 sm:pt-20 pb-12 overflow-hidden">
+      <section className="bg-white pt-6 sm:pt-8 pb-12 overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mx-auto text-center mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight mb-3">
@@ -198,7 +198,7 @@ export default function HomeClient({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/20">
             <div className="max-w-md">
               <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug tracking-tight">
-                Publish your research<br />with REGSM
+                Publish your research<br />with Regional Science Media
               </h2>
               <p className="text-xs sm:text-[13px] text-white/80 mt-2 leading-relaxed">
                 Peer review, open access publishing, and a global readership across three high-impact journals.
